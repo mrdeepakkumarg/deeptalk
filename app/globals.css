@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets for Tailwind alpha support) ---------- */
+:root,
+.dark {
+  --bg: 10 10 10;        /* #0A0A0A */
+  --surface: 17 17 17;   /* #111111 */
+  --card: 23 23 23;      /* #171717 */
+  --line: 38 38 38;      /* #262626 */
+  --ink: 255 255 255;    /* #FFFFFF */
+  --muted: 163 163 163;  /* #A3A3A3 */
+  --accent: 124 58 237;  /* #7C3AED */
+  --success: 16 185 129; /* #10B981 */
+}
+
+.light {
+  --bg: 250 250 250;
+  --surface: 255 255 255;
+  --card: 255 255 255;
+  --line: 229 229 229;
+  --ink: 10 10 10;
+  --muted: 115 115 115;
+  --accent: 124 58 237;
+  --success: 5 150 105;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.35);
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Focus ---------- */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent) / 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Reusable primitives ---------- */
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-110 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-transparent px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-card active:scale-[0.98] disabled:opacity-40;
+}
+.input {
+  @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-accent/60 focus:outline-none;
+}
+
+/* ---------- Markdown body ---------- */
+.prose-chat {
+  @apply text-[15px] leading-7;
+}
+.prose-chat > * + * {
+  margin-top: 0.85em;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3,
+.prose-chat h4 {
+  @apply font-semibold text-ink;
+  margin-top: 1.4em;
+}
+.prose-chat h1 { font-size: 1.4em; }
+.prose-chat h2 { font-size: 1.25em; }
+.prose-chat h3 { font-size: 1.1em; }
+.prose-chat ul { @apply list-disc pl-6 space-y-1.5; }
+.prose-chat ol { @apply list-decimal pl-6 space-y-1.5; }
+.prose-chat a { @apply text-accent underline underline-offset-2 hover:brightness-125; }
+.prose-chat blockquote {
+  @apply border-l-2 border-accent/60 pl-4 text-muted italic;
+}
+.prose-chat hr { @apply border-line; }
+.prose-chat img { @apply rounded-xl border border-line max-w-full; }
+.prose-chat table {
+  @apply w-full text-sm border-collapse overflow-hidden rounded-xl;
+}
+.prose-chat th {
+  @apply border border-line bg-card px-3 py-2 text-left font-semibold;
+}
+.prose-chat td {
+  @apply border border-line px-3 py-2 align-top;
+}
+.prose-chat code:not(pre code) {
+  @apply rounded-md bg-card border border-line px-1.5 py-0.5 text-[13px] font-mono text-accent;
+  word-break: break-word;
+}
+.prose-chat pre {
+  @apply overflow-x-auto p-4 text-[13px] leading-6 font-mono;
+  background: transparent;
+}
+
+/* ---------- Syntax highlighting (custom dark theme, works in both modes) ---------- */
+.codeblock {
+  background: #0d0d10;
+  color: #e4e4e7;
+}
+.hljs-comment, .hljs-quote { color: #6b7280; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type { color: #c084fc; }
+.hljs-string, .hljs-attr, .hljs-template-tag { color: #6ee7b7; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #fbbf24; }
+.hljs-title, .hljs-function .hljs-title, .hljs-class .hljs-title { color: #93c5fd; }
+.hljs-built_in, .hljs-builtin-name { color: #f0abfc; }
+.hljs-variable, .hljs-template-variable, .hljs-params { color: #e4e4e7; }
+.hljs-tag, .hljs-name { color: #f87171; }
+.hljs-meta, .hljs-doctag { color: #94a3b8; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 600; }
+
+/* ---------- Misc ---------- */
+.thinking-dot {
+  @apply inline-block h-1.5 w-1.5 rounded-full bg-accent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
